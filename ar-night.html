@@ -642,8 +642,49 @@ filter:blur(14px);
 
 
   
+
+/* Shrine shared theme — AR Night V1.1.0 */
+:root{--gold:#e8c57c;--gold-deep:#b58a48;--red:#641923;--ink:#390d19}
+body,button,.hud-title,.btn-ar,.btn-gyro,.btn-back-calib,.scene-btn,.btn-perm{font-family:'Noto Sans Thai',sans-serif}
+body{height:100dvh}
+#screen-landing,#screen-calibrate,#permission-overlay,#loading-overlay{background:linear-gradient(135deg,#641923,#390d19);overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));justify-content:safe center}
+#screen-landing>*:not(.stars),.calib-wrap{flex-shrink:0}
+.stars{opacity:.24}
+.shrine-icon{animation:none;filter:none;margin:0 0 10px}
+.shrine-icon img{display:block;width:88px;height:88px;object-fit:contain;margin:auto}
+.landing-title{font-size:clamp(23px,5vw,32px);line-height:1.3;text-shadow:none;color:#ffe8b6}
+.landing-sub{color:#e4c99c;font-size:13px;margin:6px 0 12px}
+.landing-desc{color:#f5e5d2;font-size:15px;margin-bottom:18px;line-height:1.65}
+.divider{margin-bottom:18px}
+.btn-group{max-width:380px;gap:10px}
+.btn-ar,.btn-gyro,.btn-perm{min-height:48px;border-radius:14px;line-height:1.4}
+.btn-ar-main,.btn-ar-outside,.btn-gyro{background:#ffffff0d;border:1px solid #e8c57c80;color:#ffe8b6;box-shadow:none}
+.btn-ar-main::before{display:none}
+.btn-ar-main{background:linear-gradient(135deg,#e8c57c,#c99b50);color:#390d19}
+.btn-gyro{font-size:14px}
+.calib-title{color:#ffe8b6;text-shadow:none;font-size:24px;margin-bottom:14px}
+.calib-step,.calib-scene-label,.btn-back-calib{color:#e4c99c}
+.calib-instruction{background:#ffffff0d;border-color:#e8c57c55}
+.calib-wrap{max-width:420px}
+.calib-item{font-size:15px;color:#fff4e4}
+.calib-icon-wrap{width:70px;height:70px;margin:12px 0 14px}
+.calib-compass{font-size:38px}
+#ar-hud{padding:max(12px,env(safe-area-inset-top)) 90px 14px 12px;gap:8px;justify-content:flex-start;background:linear-gradient(#390d19ee,transparent)}
+.hud-badge{background:#641923;border-color:#e8c57c88;white-space:nowrap}
+.hud-title{color:#ffe8b6;line-height:1.3}
+#btn-close-ar{top:max(8px,env(safe-area-inset-top));min-height:44px;background:#390d19e8;border-color:#e8c57c88;color:#ffe8b6}
+#scene-selector{bottom:calc(76px + env(safe-area-inset-bottom));max-width:95vw}
+.scene-btn{background:#390d19e8;color:#ffe8b6;min-height:44px;font-size:13px;white-space:nowrap}
+.scene-btn.active{background:#e8c57c;color:#390d19}
+#opacity-control{bottom:calc(16px + env(safe-area-inset-bottom));background:#390d19e8;max-width:95vw}
+#opacity-slider{width:clamp(90px,35vw,180px)}
+#pannellum-overlay-container{width:100%;height:100%}
+.version-mark{position:fixed;right:12px;bottom:calc(6px + env(safe-area-inset-bottom));font-size:11px;color:#e4c99c;z-index:11;pointer-events:none}
+#screen-landing .version-mark{position:static;margin-top:14px}
+@media(orientation:landscape) and (max-height:600px){#screen-landing,#screen-calibrate{justify-content:flex-start;padding:12px 24px 18px}.shrine-icon img{width:60px;height:60px}.landing-title{font-size:22px}.landing-desc{margin-bottom:10px}.divider{display:none}.btn-group{max-width:760px;display:grid;grid-template-columns:1fr 1fr 1fr}.btn-ar,.btn-gyro{padding:10px;font-size:14px}.calib-wrap{max-width:650px}.calib-icon-wrap{display:none}.calib-instruction{gap:6px;padding:10px}.calib-title,.calib-scene-label{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.star,.calib-ring,.calib-compass,.lantern-particle{animation:none}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -664,9 +705,9 @@ filter:blur(14px);
 <!-- SCREEN 1: LANDING -->
 <div id="screen-landing">
   <div class="stars" id="stars"></div>
-  <div class="shrine-icon">🏮</div>
-  <div class="landing-title">ส่องกลางคืน AR<br>ศาลเจ้าปึงเถ่ากงม่า</div>
-  <div class="landing-sub">Pueng Thao Kong Ma Shrine · Night AR</div>
+  <div class="shrine-icon"><img src="https://kmkknweb.github.io/khomjiw/images/logo.png" alt="ตราสมาคม"></div>
+  <div class="landing-title">ส่องศาลเจ้ายามค่ำคืน<br>ศาลเจ้าปึงเถ่ากงม่า ขอนแก่น</div>
+  <div class="landing-sub">AR Night · ประสบการณ์เสมือนจริง 360°</div>
   <div class="landing-desc">
     ส่องกล้องรอบๆ ศาลเจ้า<br>
     เพื่อเห็นบรรยากาศงานโคมไฟกลางคืน<br>
@@ -683,9 +724,10 @@ filter:blur(14px);
       <span>ภายนอกศาลเจ้า · กลางคืน</span>
     </button>
     <button class="btn-gyro" id="btn-gyro-only">
-      📡 ไม่มีกล้อง · ดูผ่าน Gyroscope
+      ชมภาพ 360° โดยไม่ใช้กล้อง
     </button>
   </div>
+  <div class="version-mark">AR Night · V1.1.0</div>
 </div>
 
 <!-- SCREEN 2: CALIBRATION -->

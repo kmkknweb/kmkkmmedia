@@ -303,9 +303,10 @@ body::before,.particles,.logo-ring,.logo-glow{display:none}
 @media(max-width:760px){.selector-scroll{grid-template-columns:repeat(4,minmax(0,1fr))}.deity-chip-icon{height:94px}.detail-top{grid-template-columns:1fr}.hero-image-wrap{min-height:0;padding:18px}.hero-image-wrap img{max-height:250px}.hero-card{text-align:center;padding:10px 16px 24px}.content-stack{padding:4px 18px 18px}.layout{padding:0 12px;margin:18px auto;gap:18px}.header{padding:20px 42px}.deity-chip-name{font-size:12px;min-height:34px}.selector-head{font-size:20px}.selector-scroll{gap:8px}}
 @media(max-width:360px){.selector-scroll{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-</style>
+#mediaNav{position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#681e2b;color:#fff4dd;padding:8px clamp(12px,3vw,32px);font-size:14px}#mediaNav a{color:#fff4dd;text-decoration:none;border:1px solid #d7b77b;border-radius:8px;padding:7px 12px;font-weight:600;white-space:nowrap}#mediaNav small{font-size:11px;opacity:.8}.selectorHint{color:#72594b;font-size:15px;margin:4px 0 14px}.selector-panel{padding:18px!important}.deity-chip{border-radius:12px!important;box-shadow:none!important}.deity-chip.active{outline:2px solid #a56b32;outline-offset:-2px}.deity-chip-role{display:none!important}.detail-panel{scroll-margin-top:65px}.hero-card .listen{min-height:44px}.content-stack .section{scroll-margin-top:65px}@media(max-width:550px){#mediaNav span{display:none}#mediaNav a{font-size:13px}.selectorHint{font-size:13px}.selector-panel{padding:12px!important}}</style>
 </head>
 <body>
+<nav id="mediaNav"><a href="https://khomjiw.kongmakhonkaen.workers.dev/?return=media" target="_top">‹ กลับหน้าโคมจิ๋ว</a><span>องค์เทพประจำศาลเจ้า</span><small>V1.2.0</small></nav>
 <!-- SPLASH -->
 <div id="splash" style="display:none">
   <canvas id="splashCanvas"></canvas>
@@ -378,7 +379,7 @@ body::before,.particles,.logo-ring,.logo-glow{display:none}
       </div>
 
       <div class="selector-panel">
-        <div class="selector-head">เลือกองค์เทพที่ต้องการรับชม</div>
+        <div class="selector-head">เลือกองค์เทพที่ต้องการรับชม</div><p class="selectorHint">แตะภาพองค์เทพเพื่ออ่านประวัติ การขอพร และวิธีสักการะ</p>
         <div class="selector-scroll" id="selectorScroll"></div>
       </div>
     </div>
@@ -733,7 +734,5 @@ ensureVoiceAudios();
 buildSelector();
 showDeity(currentKey);
 </script>
-<style>#khomjiwReturn{position:sticky;top:0;z-index:100;display:block;background:#681e2b;color:#fff0cf;padding:12px 18px;text-decoration:none;font-weight:600;text-align:left}body.embedded #khomjiwReturn{display:none}</style><a id="khomjiwReturn" href="https://khomjiw.kongmakhonkaen.workers.dev/?return=fortune">‹ กลับหน้าโคมจิ๋ว</a><script>
-(()=>{const origin="https://khomjiw.kongmakhonkaen.workers.dev";if(window.parent!==window&&new URLSearchParams(location.search).has("embedded"))document.body.classList.add("embedded");const back=document.getElementById("khomjiwReturn");document.body.prepend(back);const aliases={tiangong:/ฟ้าดิน|เทียนกง|เง็กเซียน/,pungtaogong:/ปึงเถ่า|อากง|อาม่า|กงม่า/,guanyin:/กวนอิม/,mazu:/ทับทิม|มาจู่/,caishen:/ไฉ่ซิง|โชคลาภ/,nezha:/นาจา|哪吒/,tudigong:/ตี่จู้|เจ้าที่|ถู่ตี้/};window.addEventListener("message",e=>{if(e.origin!==origin||e.source!==parent||e.data?.type!=="khomjiw-command")return;const {command,deity}=e.data;if(command==="stop"){stopVoice();return}const key=Object.keys(deityData).find(k=>deity&& (deityData[k].title===deity||aliases[k]?.test(deity)));if(key)showDeity(key);if(["history","bless","ritual"].includes(command))setTimeout(()=>document.getElementById("section-"+command)?.scrollIntoView({behavior:"smooth",block:"start"}),350)});document.querySelectorAll("#voiceAudioHolder audio").forEach(a=>{const send=playing=>{if(parent!==window)parent.postMessage({type:"khomjiw-narration",playing},origin)};a.addEventListener("play",()=>send(true));a.addEventListener("pause",()=>send(false));a.addEventListener("ended",()=>send(false))})})();
-</script></body>
+</body>
 </html>

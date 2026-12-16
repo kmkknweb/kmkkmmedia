@@ -1139,7 +1139,7 @@ function closeAR(){
   document.getElementById('opacity-control').style.display = 'none';
   document.getElementById('scene-selector').style.display = 'none';
   document.getElementById('sacred-effect').classList.remove('active'); sacredActive=false;
-  if(kioskMode){location.assign('https://khomjiw.kongmakhonkaen.workers.dev/?return=1');return;}
+  if(kioskMode&&window.self===window.top){location.assign('https://khomjiw.kongmakhonkaen.workers.dev/?return=1');return;}
   showScreen('screen-landing');
 }
 

@@ -643,7 +643,7 @@ filter:blur(14px);
 
   
 
-/* Shrine shared theme — AR Night V1.1.0 */
+/* Shrine shared theme — AR Night V1.2.0 */
 :root{--gold:#e8c57c;--gold-deep:#b58a48;--red:#641923;--ink:#390d19}
 body,button,.hud-title,.btn-ar,.btn-gyro,.btn-back-calib,.scene-btn,.btn-perm{font-family:'Noto Sans Thai',sans-serif}
 body{height:100dvh}
@@ -724,10 +724,10 @@ body{height:100dvh}
       <span>ภายนอกศาลเจ้า · กลางคืน</span>
     </button>
     <button class="btn-gyro" id="btn-gyro-only">
-      ชมภาพ 360° โดยไม่ใช้กล้อง
+      ชมภาพ 360° · ใช้นิ้วลาก
     </button>
   </div>
-  <div class="version-mark">AR Night · V1.1.0</div>
+  <div class="version-mark">AR Night · V1.2.0</div>
 </div>
 
 <!-- SCREEN 2: CALIBRATION -->
@@ -847,6 +847,8 @@ let currentScene = 'inside';
 let cameraStream = null;
 let viewerAR = null;
 let isGyroMode = false;
+let manualMode = false;
+const kioskMode = new URLSearchParams(location.search).get('mode') === 'screen';
 let calibratedYaw = 0;  // yaw ตอนที่ผู้ใช้กด calibrate
 
   const SACRED_YAW_INSIDE = 180;
@@ -947,7 +949,7 @@ async function requestGyroPermission(){
 }
 
 function startGyroSync(viewer){
-  if(!window.DeviceOrientationEvent) return;
+  if(manualMode || !window.DeviceOrientationEvent) return;
 
   gyroHandler = (e) => {
     if(e.alpha === null) return;
@@ -1076,7 +1078,9 @@ async function openCamera(){
 
 /* ===== START AR ===== */
 async function startAR(scene, gyroOnly){
+  currentScene=scene;
   const sceneData = SCENES[scene];
+  document.querySelectorAll('.scene-btn').forEach(b=>b.classList.toggle('active',b.id==='btn-scene-'+scene));
   document.getElementById('screen-landing').style.display = 'none';
   document.getElementById('screen-calibrate').style.display = 'none';
   document.getElementById('screen-ar').style.display = 'block';
@@ -1096,7 +1100,7 @@ async function startAR(scene, gyroOnly){
 
   if(gyroOnly){
     document.getElementById('pano-container').style.display = 'block';
-    document.getElementById('gyro-mode-label').style.display = 'block';
+    document.getElementById('gyro-mode-label').style.display = 'none';
     document.getElementById('loading-overlay').style.display = 'flex';
     setTimeout(() => {
       viewerAR = initViewer('pannellum-container', sceneData);
@@ -1134,6 +1138,8 @@ function closeAR(){
   document.getElementById('btn-close-ar').style.display = 'none';
   document.getElementById('opacity-control').style.display = 'none';
   document.getElementById('scene-selector').style.display = 'none';
+  document.getElementById('sacred-effect').classList.remove('active'); sacredActive=false;
+  if(kioskMode){location.assign('https://khomjiw.kongmakhonkaen.workers.dev/?return=1');return;}
   showScreen('screen-landing');
 }
 
@@ -1157,9 +1163,9 @@ function switchScene(scene){
 }
 
 /* ===== EVENTS ===== */
-document.getElementById('btn-start-inside').addEventListener('click', () => { isGyroMode=false; goToCalibrate('inside'); });
+document.getElementById('btn-start-inside').addEventListener('click', () => { manualMode=false; isGyroMode=false; goToCalibrate('inside'); });
 document.getElementById('btn-start-outside').addEventListener('click', () => { isGyroMode=false; goToCalibrate('outside'); });
-document.getElementById('btn-gyro-only').addEventListener('click', () => { isGyroMode=true; goToCalibrate('inside'); });
+document.getElementById('btn-gyro-only').addEventListener('click', () => { manualMode=true; isGyroMode=true; startAR('inside',true); });
 document.getElementById('btn-confirm-calib').addEventListener('click', confirmCalibAndStart);
 document.getElementById('btn-back-calib').addEventListener('click', () => showScreen('screen-landing'));
 document.getElementById('btn-close-ar').addEventListener('click', closeAR);
@@ -1170,6 +1176,7 @@ document.getElementById('btn-grant-camera').addEventListener('click', async () =
   await startAR(currentScene, false);
 });
 
+if(kioskMode){manualMode=true;isGyroMode=true;startAR('inside',true);}
 </script>
 </body>
 </html>

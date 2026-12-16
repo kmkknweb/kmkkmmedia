@@ -239,6 +239,64 @@ body::before{
 .footer-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;opacity:0.7;margin-bottom:6px;}
 .footer p{font-size:10px;color:#C9A96E;opacity:0.6;line-height:1.7;}
 
+
+/* KK Media visual refresh — presentation only */
+:root{--gold:#a77b36;--gold-light:#8c6429;--gold-dim:#bda16d;--ink:#f7f3eb;--ink-mid:#fffdf8;--ink-light:#f1e9dc;--brown-deep:#812b35;--cream:#352c28;--cream-dim:#79664d;--white:#352c28}
+body{background:#f7f3eb;color:#352c28;font-size:16px}
+body::before,.particles,.logo-ring,.logo-glow{display:none}
+.page{max-width:1200px;margin:auto;padding-bottom:24px}
+.header{padding:28px 20px 22px;background:#812b35;border-bottom:3px solid #c5a367;margin-bottom:22px}
+.logo-wrap{width:76px;height:76px;margin-bottom:12px}
+.logo-img{border:1px solid #d6ba81}
+.shrine-name{color:#fff6df;text-shadow:none;font-size:clamp(22px,4vw,30px)}
+.assoc-name{color:#f5e6c8;font-size:14px}
+.divider span{color:#f0d49c;font-size:14px}
+.layout{gap:20px;padding:0 18px}
+.selector-panel,.detail-panel{background:#fffdf8;border:1px solid #e2d8c7;border-radius:18px;box-shadow:0 4px 18px #48351c09;backdrop-filter:none}
+.selector-panel{padding:16px}
+.selector-head{color:#812b35;font-size:15px;font-weight:700;letter-spacing:0}
+.selector-scroll{gap:9px}
+.deity-chip{background:#fffdf8;border:1px solid #e2d8c7;border-radius:12px;padding:12px}
+.deity-chip.active{background:#f7e9e7;border-color:#812b35;box-shadow:inset 3px 0 #812b35}
+.deity-chip-icon{background:#f1e7d4;border:0;width:36px;height:36px;font-size:18px}
+.deity-chip-name{color:#812b35;font-size:16px}
+.deity-chip-role{color:#63554a;opacity:1;font-size:13px;min-height:0}
+.detail-panel{padding:clamp(14px,3vw,28px)}
+.detail-top{align-items:center;gap:20px}
+.hero-image-wrap{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;background:radial-gradient(ellipse at center,#f1e4ca 0%,#faf6ed 72%);border:1px solid #e9dfce;border-radius:16px;padding:20px;overflow:hidden}
+.hero-image-wrap img{max-height:340px;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 5px 8px #49301422);border-radius:0}
+.hero-card{background:transparent;border:0;border-radius:0;padding:12px 4px;text-align:center}
+.hero-zh{color:#a77b36;font-size:17px;letter-spacing:2px}
+.hero-title{color:#812b35;font-size:clamp(26px,5vw,36px)}
+.hero-role{color:#63554a;font-size:16px;opacity:1}
+.content-stack{margin-top:24px}
+.page-section.active{display:grid;gap:12px;margin-bottom:20px}
+.section{background:#fffdf8;border:0;border-bottom:1px solid #e2d8c7;border-radius:0;padding:14px 4px 20px}
+.section h2{color:#812b35;font-size:20px;margin-bottom:12px}
+.section h2::before{background:#a77b36;height:20px}
+.section p,.ritual-list li{color:#352c28;opacity:1;font-size:16px;line-height:1.9}
+.hl{color:#812b35}
+.bless-grid{gap:10px}
+.bless-item{background:#f7f3eb;border:1px solid #e9dfce;padding:12px}
+.bless-text{color:#352c28;font-size:14px}
+.ritual-list li{border-color:#e9dfce;gap:12px}
+.step-num{background:#812b35;color:#fff6df;border:0;width:28px;height:28px;font-size:14px}
+.chip,.date-badge{background:#f4ebda;color:#654b29;border:1px solid #e3d3b5;font-size:14px;padding:6px 12px}
+.footer{border-color:#e2d8c7;opacity:1}
+.footer p{color:#79664d;opacity:1;font-size:12px}
+#musicToggleBtn,#voiceStopBtn{background:#812b35;color:#fff6df;border:1px solid #c5a367;box-shadow:none;width:44px;height:44px}
+#splash,#introOverlay{background:#812b35}
+#splash canvas,#introOverlay canvas,.spl-glow1,.spl-glow2,.intro-glow,.spl-bg,.intro-bg{visibility:hidden}
+.spl-logo,.intro-logo{filter:none}
+.spl-title,.intro-line.big{color:#fff6df;text-shadow:none}
+.spl-sub,.intro-line.small{color:#f0d49c;font-size:14px}
+.spl-btn{background:#fff6df;color:#812b35;border:0;box-shadow:none}
+.intro-line.med{font-size:16px}
+.deity-chip:focus-visible,button:focus-visible{outline:3px solid #a77b36;outline-offset:3px}
+@media(min-width:980px){.layout{grid-template-columns:300px minmax(0,1fr)}.detail-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero-card{text-align:left}.left-col{max-height:calc(100vh - 20px);overflow-y:auto}}
+@media(max-width:480px){.layout{padding:0 10px;gap:12px}.selector-panel{padding:12px}.deity-chip{padding:9px}.deity-chip-top{gap:6px}.deity-chip-name{font-size:14px}.deity-chip-icon{width:28px;height:28px;font-size:15px}.deity-chip-role{font-size:12px}.hero-image-wrap img{max-height:270px}.bless-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>

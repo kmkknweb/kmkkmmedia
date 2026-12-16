@@ -297,11 +297,17 @@ body::before,.particles,.logo-ring,.logo-glow{display:none}
 @media(max-width:480px){.layout{padding:0 10px;gap:12px}.selector-panel{padding:12px}.deity-chip{padding:9px}.deity-chip-top{gap:6px}.deity-chip-name{font-size:14px}.deity-chip-icon{width:28px;height:28px;font-size:15px}.deity-chip-role{font-size:12px}.hero-image-wrap img{max-height:270px}.bless-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 
+
+/* Editorial gallery layout */
+.page{max-width:none}.header{margin:0;padding:24px 60px 26px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(115deg,#651c27,#922e38);border-bottom:4px solid #c5a367}.header .divider{width:min(100%,460px)}.logo-wrap{width:68px;height:68px}.layout{display:flex;flex-direction:column;max-width:1120px;margin:24px auto;gap:24px;padding:0 20px}.left-col{position:static;max-height:none;overflow:visible;width:100%}.selector-panel{padding:0;background:transparent;border:0;box-shadow:none}.selector-head{font-family:"Noto Serif Thai",serif;font-size:23px;margin:0 0 14px}.selector-scroll{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.deity-chip{padding:8px 8px 12px;text-align:center;overflow:hidden;border-radius:14px;box-shadow:0 3px 10px #46301c09}.deity-chip-top{flex-direction:column;gap:8px}.deity-chip-icon{width:100%;height:118px;border-radius:10px;background:linear-gradient(#f4e9d4,#fffdf8);display:flex;align-items:center;justify-content:center;padding:7px}.deity-chip-icon img{max-width:100%;max-height:100%;object-fit:contain}.deity-chip-name{font-size:14px;min-height:40px;display:flex;align-items:center;justify-content:center}.deity-chip-role{display:none}.deity-chip.active{box-shadow:0 0 0 2px #812b35;background:#fff4ed}.detail-panel{width:100%;scroll-margin-top:12px;padding:0;overflow:hidden}.detail-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:#f2e8d7}.hero-image-wrap{border:0;border-radius:0;min-height:300px;background:radial-gradient(ellipse,#e7d3a9,#f2e8d7 75%);padding:24px}.hero-image-wrap img{max-height:340px}.hero-card{text-align:left;padding:28px}.hero-title{font-size:clamp(28px,4vw,42px)}.listen{margin-top:20px;background:#812b35;color:white;border:0;border-radius:9px;padding:13px 22px;font:600 16px "Noto Sans Thai",sans-serif;cursor:pointer}.content-stack{padding:12px 32px 24px;margin:0}.page-section.active{gap:0;margin:0}.section{padding:22px 0}.section h2{font-size:22px}.section p{max-width:85ch}.footer{max-width:1120px;margin:auto}.hero-image-wrap #voiceStopBtn{display:none}.deity-chip:active{transform:none}
+@media(max-width:760px){.selector-scroll{grid-template-columns:repeat(4,minmax(0,1fr))}.deity-chip-icon{height:94px}.detail-top{grid-template-columns:1fr}.hero-image-wrap{min-height:0;padding:18px}.hero-image-wrap img{max-height:250px}.hero-card{text-align:center;padding:10px 16px 24px}.content-stack{padding:4px 18px 18px}.layout{padding:0 12px;margin:18px auto;gap:18px}.header{padding:20px 42px}.deity-chip-name{font-size:12px;min-height:34px}.selector-head{font-size:20px}.selector-scroll{gap:8px}}
+@media(max-width:360px){.selector-scroll{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
 <!-- SPLASH -->
-<div id="splash">
+<div id="splash" style="display:none">
   <canvas id="splashCanvas"></canvas>
   <div class="spl-bg"></div>
   <div class="spl-logo-wrap">
@@ -388,7 +394,7 @@ body::before,.particles,.logo-ring,.logo-glow{display:none}
           <div class="hero-card">
             <div class="hero-zh" id="heroZh">天公</div>
             <div class="hero-title" id="heroTitle">เทพฟ้าดิน</div>
-            <div class="hero-role" id="heroRole">เทพสูงสุดแห่งสวรรค์และจักรวาล</div>
+            <div class="hero-role" id="heroRole">เทพสูงสุดแห่งสวรรค์และจักรวาล</div><button type="button" class="listen" id="listenBtn" onclick="toggleNarration()">▶ ฟังเสียงบรรยาย</button>
           </div>
 
           <div style="display:none">
@@ -490,7 +496,7 @@ function enterShrine() {
 // canvas particles on splash
 (function() {
   const canvas = document.getElementById('splashCanvas');
-  if (!canvas) return;
+  if (!canvas || document.getElementById("splash").style.display === "none") return;
   const ctx = canvas.getContext('2d');
   let W, H, pts = [];
   function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
@@ -547,6 +553,7 @@ const stopVoiceBtn = {addEventListener:()=>{}};
 
 let currentKey = deityOrder[0];
 let activeVoice = null;
+let selectionVersion = 0;
 const defaultBgVolume = 0.18;
 const duckBgVolume = 0.06;
 bgSound.volume = defaultBgVolume;
@@ -558,7 +565,7 @@ function buildSelector() {
     return `
       <a href="#top" class="deity-chip ${key === currentKey ? 'active' : ''}" data-key="${key}">
         <div class="deity-chip-top">
-          <div class="deity-chip-icon">${d.icon}</div>
+          <div class="deity-chip-icon"><img src="${d.image}" alt=""></div>
           <div class="deity-chip-name">${d.title}</div>
         </div>
         <div class="deity-chip-role">${d.role}</div>
@@ -597,6 +604,11 @@ function toggleMusic() {
 }
 
 // เล่นบรรยายอัตโนมัติ
+async function toggleNarration() {
+  if(activeVoice && !activeVoice.paused){stopVoice();return;}
+  stopVoice();
+  await autoPlayVoice();
+}
 async function autoPlayVoice() {
   const audio = document.getElementById('voice-' + currentKey);
   if (!audio) return;
@@ -605,11 +617,14 @@ async function autoPlayVoice() {
     activeVoice = audio;
     if (!bgSound.paused) bgSound.volume = duckBgVolume;
     await audio.play();
+    if(activeVoice !== audio){audio.pause();return;}
+    document.getElementById("listenBtn").textContent="■ หยุดเสียงบรรยาย";
     const btn = document.getElementById('voiceStopBtn');
     if (btn) btn.classList.add('visible');
     audio.onended = () => {
       if (!bgSound.paused) bgSound.volume = defaultBgVolume;
       activeVoice = null;
+      document.getElementById("listenBtn").textContent="▶ ฟังเสียงบรรยาย";
       const b = document.getElementById('voiceStopBtn');
       if (b) b.classList.remove('visible');
     };
@@ -626,10 +641,13 @@ function ensureVoiceAudios() {
 }
 
 function showDeity(key) {
+  stopVoice();
+  const version = ++selectionVersion;
   currentKey = key;
   const d = deityData[key];
   [heroTitle, heroRole, heroZh, heroImage].forEach(el => el && el.classList.add('fading'));
   setTimeout(() => {
+    if (version !== selectionVersion) return;
     heroTitle.textContent = d.title;
     heroRole.textContent = d.role;
     heroZh.textContent = d.zh;
@@ -643,8 +661,7 @@ function showDeity(key) {
     [heroTitle, heroRole, heroZh, heroImage].forEach(el => el && el.classList.remove('fading'));
     buildSelector();
     stopVoice();
-    window.scrollTo({top:0, behavior:'smooth'});
-    setTimeout(() => autoPlayVoice(), 200);
+    if (version > 1) document.querySelector('.detail-panel').scrollIntoView({behavior:'smooth',block:'start'});
   }, 280);
 }
 
@@ -661,6 +678,8 @@ function stopMusic() {
   }
 
 function stopVoice() {
+  document.querySelectorAll("#voiceAudioHolder audio").forEach(a=>{a.pause();a.currentTime=0;});
+  const listen = document.getElementById("listenBtn"); if(listen) listen.textContent="▶ ฟังเสียงบรรยาย";
   if (activeVoice) {
     activeVoice.pause();
     activeVoice.currentTime = 0;

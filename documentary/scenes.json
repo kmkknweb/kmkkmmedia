@@ -80,7 +80,7 @@
     "folder": "06-07-old-shrine",
     "visual": "ภาพศาลเจ้าริมบึงและก่อนบูรณะ",
     "images": [
-      "old-shrine.jpg"
+      "07-01.jpg"
     ],
     "audio": null
   },
@@ -92,7 +92,7 @@
     "folder": "08-10-reconstruction",
     "visual": "ภาพสำรวจพื้นที่จากหนังสือประวัติศาลเจ้า ไม่ทราบปีถ่าย",
     "images": [
-      "book82.jpg"
+      "08-01.jpg"
     ],
     "audio": null
   },
@@ -104,7 +104,7 @@
     "folder": "08-10-reconstruction",
     "visual": "ภาพพิธีลงเสาเอก",
     "images": [
-      "pillar.jpg"
+      "09-01.jpg"
     ],
     "audio": null
   },
@@ -116,8 +116,8 @@
     "folder": "08-10-reconstruction",
     "visual": "ภาพศาลเจ้าหลังใหม่และงานสมโภช",
     "images": [
-      "new-shrine.jpg",
-      "celebration.jpg"
+      "10-01.jpg",
+      "10-02.jpg"
     ],
     "audio": null
   },
@@ -129,7 +129,7 @@
     "folder": "11-12-tradition",
     "visual": "ภาพประเพณี",
     "images": [
-      "lion.jpg"
+      "11-01.jpg"
     ],
     "audio": null
   },
@@ -141,7 +141,7 @@
     "folder": "11-12-tradition",
     "visual": "ภาพขบวนแห่จากหนังสือประวัติศาลเจ้า ประกอบเรื่องการมีส่วนร่วมของชุมชน ไม่ใช่ภาพพิธีเสี่ยงทาย",
     "images": [
-      "book140.jpg"
+      "12-01.jpg"
     ],
     "audio": null
   },
@@ -153,8 +153,8 @@
     "folder": "13-documents",
     "visual": "สมุดกองทุนและใบจดทะเบียนสมาคม",
     "images": [
-      "fund-book.jpg",
-      "association.png"
+      "13-01.jpg",
+      "13-02.png"
     ],
     "audio": null
   },
@@ -166,7 +166,7 @@
     "folder": "14-present",
     "visual": "ภาพศาลเจ้ายามเย็น เครดิตตามลายน้ำในภาพ",
     "images": [
-      "shrine-evening.jpg"
+      "14-01.jpg"
     ],
     "audio": null
   },
